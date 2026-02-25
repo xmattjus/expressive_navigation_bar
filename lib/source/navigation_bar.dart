@@ -49,11 +49,11 @@ const double _kMaxLabelTextScaleFactor = 1.3;
 /// the [NavigationBarThemeData].
 ///
 /// This widget holds a collection of destinations (usually
-/// [NavigationDestination]s).
+/// [ExpressiveNavigationDestination]s).
 ///
 /// {@tool dartpad}
-/// This example shows a [NavigationBar] as it is used within a [Scaffold]
-/// widget. The [NavigationBar] has three [NavigationDestination] widgets and
+/// This example shows a [ExpressiveNavigationBar] as it is used within a [Scaffold]
+/// widget. The [ExpressiveNavigationBar] has three [ExpressiveNavigationDestination] widgets and
 /// the initial [selectedIndex] is set to index 0. The [onDestinationSelected]
 /// callback changes the selected item's index and displays a corresponding
 /// widget in the body of the [Scaffold].
@@ -62,19 +62,19 @@ const double _kMaxLabelTextScaleFactor = 1.3;
 /// {@end-tool}
 ///
 /// {@tool dartpad}
-/// This example showcases [NavigationBar] label behaviors. When tapping on one
-/// of the label behavior options, the [labelBehavior] of the [NavigationBar]
+/// This example showcases [ExpressiveNavigationBar] label behaviors. When tapping on one
+/// of the label behavior options, the [labelBehavior] of the [ExpressiveNavigationBar]
 /// will be updated.
 ///
 /// ** See code in examples/api/lib/material/navigation_bar/navigation_bar.1.dart **
 /// {@end-tool}
 ///
 /// {@tool dartpad}
-/// This example shows a [NavigationBar] within a main [Scaffold]
+/// This example shows a [ExpressiveNavigationBar] within a main [Scaffold]
 /// widget that's used to control the visibility of destination pages.
 /// Each destination has its own scaffold and a nested navigator that
-/// provides local navigation. The example's [NavigationBar] has four
-/// [NavigationDestination] widgets with different color schemes. Its
+/// provides local navigation. The example's [ExpressiveNavigationBar] has four
+/// [ExpressiveNavigationDestination] widgets with different color schemes. Its
 /// [onDestinationSelected] callback changes the selected
 /// destination's index and displays a corresponding page with its own
 /// local navigator and scaffold - all within the body of the main
@@ -87,18 +87,18 @@ const double _kMaxLabelTextScaleFactor = 1.3;
 /// {@end-tool}
 /// See also:
 ///
-///  * [NavigationDestination]
+///  * [ExpressiveNavigationDestination]
 ///  * [BottomNavigationBar]
 ///  * <https://api.flutter.dev/flutter/material/NavigationDestination-class.html>
 ///  * <https://m3.material.io/components/navigation-bar>
-class NavigationBar extends StatelessWidget {
+class ExpressiveNavigationBar extends StatelessWidget {
   /// Creates a Material 3 Navigation Bar component.
   ///
   /// The value of [destinations] must be a list of two or more
-  /// [NavigationDestination] values.
+  /// [ExpressiveNavigationDestination] values.
   // TODO(goderbauer): This class cannot be const constructed, https://github.com/dart-lang/linter/issues/3366.
   // ignore: prefer_const_constructors_in_immutables
-  NavigationBar({
+  ExpressiveNavigationBar({
     super.key,
     this.animationDuration,
     this.selectedIndex = 0,
@@ -130,8 +130,8 @@ class NavigationBar extends StatelessWidget {
   /// [selectedIndex] goes from unselected to selected.
   final int selectedIndex;
 
-  /// The list of destinations (usually [NavigationDestination]s) in this
-  /// [NavigationBar].
+  /// The list of destinations (usually [ExpressiveNavigationDestination]s) in this
+  /// [ExpressiveNavigationBar].
   ///
   /// When [selectedIndex] is updated, the destination from this list at
   /// [selectedIndex] will animate from 0 (unselected) to 1.0 (selected). When
@@ -144,10 +144,10 @@ class NavigationBar extends StatelessWidget {
   ///
   /// This callback usually updates the int passed to [selectedIndex].
   ///
-  /// Upon updating [selectedIndex], the [NavigationBar] will be rebuilt.
+  /// Upon updating [selectedIndex], the [ExpressiveNavigationBar] will be rebuilt.
   final ValueChanged<int>? onDestinationSelected;
 
-  /// The color of the [NavigationBar] itself.
+  /// The color of the [ExpressiveNavigationBar] itself.
   ///
   /// If null, [NavigationBarThemeData.backgroundColor] is used. If that
   /// is also null, then if [ThemeData.useMaterial3] is true, the value is
@@ -155,7 +155,7 @@ class NavigationBar extends StatelessWidget {
   /// and [ColorScheme.onSurface] using an [ElevationOverlay].
   final Color? backgroundColor;
 
-  /// The elevation of the [NavigationBar] itself.
+  /// The elevation of the [ExpressiveNavigationBar] itself.
   ///
   /// If null, [NavigationBarThemeData.elevation] is used. If that
   /// is also null, then if [ThemeData.useMaterial3] is true then it will
@@ -199,7 +199,7 @@ class NavigationBar extends StatelessWidget {
   /// Otherwise, [RoundedRectangleBorder] with a circular border radius of 16 is used.
   final ShapeBorder? indicatorShape;
 
-  /// The height of the [NavigationBar] itself.
+  /// The height of the [ExpressiveNavigationBar] itself.
   ///
   /// If this is used in [Scaffold.bottomNavigationBar] and the scaffold is
   /// full-screen, the safe area padding is also added to the height
@@ -222,11 +222,11 @@ class NavigationBar extends StatelessWidget {
   ///
   /// If null, [NavigationBarThemeData.labelBehavior] is used. If that
   /// is also null, the default is
-  /// [NavigationDestinationLabelBehavior.alwaysShow].
-  final NavigationDestinationLabelBehavior? labelBehavior;
+  /// [ExpressiveNavigationDestinationLabelBehavior.alwaysShow].
+  final ExpressiveNavigationDestinationLabelBehavior? labelBehavior;
 
   /// The highlight color that's typically used to indicate that
-  /// the [NavigationDestination] is focused, hovered, or pressed.
+  /// the [ExpressiveNavigationDestination] is focused, hovered, or pressed.
   final WidgetStateProperty<Color?>? overlayColor;
 
   //// The text style of the label.
@@ -242,7 +242,7 @@ class NavigationBar extends StatelessWidget {
   /// [TextTheme.labelSmall] with [ColorScheme.onSurface].
   final WidgetStateProperty<TextStyle?>? labelTextStyle;
 
-  /// The padding around the [NavigationDestination.label] widget.
+  /// The padding around the [ExpressiveNavigationDestination.label] widget.
   ///
   /// When [labelPadding] is null, [NavigationBarThemeData.labelPadding]
   /// is used. If that is also null, the default padding is 4 pixels on
@@ -252,7 +252,7 @@ class NavigationBar extends StatelessWidget {
   /// Specifies whether the underlying [SafeArea] should maintain the bottom
   /// [MediaQueryData.viewPadding] instead of the bottom [MediaQueryData.padding].
   ///
-  /// When true, this will prevent the [NavigationBar] from shifting when opening a
+  /// When true, this will prevent the [ExpressiveNavigationBar] from shifting when opening a
   /// software keyboard due to the change in the padding value, especially when the
   /// app uses [SystemUiMode.edgeToEdge], which renders the system bars over the
   /// application instead of outside it.
@@ -289,7 +289,7 @@ class NavigationBar extends StatelessWidget {
 
     final NavigationBarThemeData navigationBarTheme = NavigationBarTheme.of(context);
     final double effectiveHeight = height ?? navigationBarTheme.height ?? defaults.height!;
-    final NavigationDestinationLabelBehavior effectiveLabelBehavior =
+    final ExpressiveNavigationDestinationLabelBehavior effectiveLabelBehavior =
         labelBehavior ?? navigationBarTheme.labelBehavior ?? defaults.labelBehavior!;
 
     return Material(
@@ -310,7 +310,8 @@ class NavigationBar extends StatelessWidget {
                 if (fixedDestinationWidth) const Spacer(flex: 3),
                 for (int i = 0; i < destinations.length; i++)
                   Flexible(
-                    flex: 4,
+                    flex: fixedDestinationWidth ? 4 : 1,
+                    fit: fixedDestinationWidth ? FlexFit.loose : FlexFit.tight,
                     child: MergeSemantics(
                       child: Semantics(
                         role: SemanticsRole.tab,
@@ -348,10 +349,10 @@ class NavigationBar extends StatelessWidget {
   }
 }
 
-/// Specifies when each [NavigationDestination]'s label should appear.
+/// Specifies when each [ExpressiveNavigationDestination]'s label should appear.
 ///
-/// This is used to determine the behavior of [NavigationBar]'s destinations.
-enum NavigationDestinationLabelBehavior {
+/// This is used to determine the behavior of [ExpressiveNavigationBar]'s destinations.
+enum ExpressiveNavigationDestinationLabelBehavior {
   /// Always shows all of the labels under each navigation bar destination,
   /// selected and unselected.
   alwaysShow,
@@ -370,17 +371,17 @@ enum NavigationDestinationLabelBehavior {
   onlyShowSelected,
 }
 
-/// A Material 3 [NavigationBar] destination.
+/// A Material 3 [ExpressiveNavigationBar] destination.
 ///
-/// Displays a label below an icon. Use with [NavigationBar.destinations].
+/// Displays a label below an icon. Use with [ExpressiveNavigationBar.destinations].
 ///
 /// See also:
 ///
-///  * [NavigationBar], for an interactive code sample.
-class NavigationDestination extends StatelessWidget {
+///  * [ExpressiveNavigationBar], for an interactive code sample.
+class ExpressiveNavigationDestination extends StatelessWidget {
   /// Creates a navigation bar destination with an icon and a label, to be used
-  /// in the [NavigationBar.destinations].
-  const NavigationDestination({
+  /// in the [ExpressiveNavigationBar.destinations].
+  const ExpressiveNavigationDestination({
     super.key,
     required this.icon,
     this.selectedIcon,
@@ -393,7 +394,7 @@ class NavigationDestination extends StatelessWidget {
   });
 
   /// The [Widget] (usually an [Icon]) that's displayed for this
-  /// [NavigationDestination].
+  /// [ExpressiveNavigationDestination].
   ///
   /// The icon will use [NavigationBarThemeData.iconTheme]. If this is
   /// null, the default [IconThemeData] would use a size of 24.0 and
@@ -401,7 +402,7 @@ class NavigationDestination extends StatelessWidget {
   final Widget icon;
 
   /// The optional [Widget] (usually an [Icon]) that's displayed when this
-  /// [NavigationDestination] is selected.
+  /// [ExpressiveNavigationDestination] is selected.
   ///
   /// If [selectedIcon] is non-null, the destination will fade from
   /// [icon] to [selectedIcon] when this destination goes from unselected to
@@ -413,7 +414,7 @@ class NavigationDestination extends StatelessWidget {
   final Widget? selectedIcon;
 
   /// The text label that appears below the icon of this
-  /// [NavigationDestination].
+  /// [ExpressiveNavigationDestination].
   ///
   /// The accompanying [Text] widget will use [NavigationBarThemeData.labelTextStyle].
   /// If this is null, the default text style will use [TextTheme.labelMedium] with
@@ -423,7 +424,7 @@ class NavigationDestination extends StatelessWidget {
   /// [TextTheme.labelSmall] with [ColorScheme.onSurface].
   final String label;
 
-  /// The text to display in the tooltip for this [NavigationDestination], when
+  /// The text to display in the tooltip for this [ExpressiveNavigationDestination], when
   /// the user long presses the destination.
   ///
   /// If [tooltip] is an empty string, no tooltip will be used.
@@ -619,7 +620,7 @@ class NavigationDestination extends StatelessWidget {
 /// Widget that handles the semantics and layout of a navigation bar
 /// destination.
 ///
-/// Prefer [NavigationDestination] over this widget, as it is a simpler
+/// Prefer [ExpressiveNavigationDestination] over this widget, as it is a simpler
 /// (although less customizable) way to get navigation bar destinations.
 ///
 /// The icon and label of this destination are built with [buildIcon] and
@@ -627,9 +628,9 @@ class NavigationDestination extends StatelessWidget {
 /// according to [_NavigationDestinationInfo.selectedAnimation], where an
 /// animation value of 0 is unselected and 1 is selected.
 ///
-/// See [NavigationDestination] for an example.
+/// See [ExpressiveNavigationDestination] for an example.
 class _NavigationDestinationBuilder extends StatefulWidget {
-  /// Builds a destination (icon + label) to use in a Material 3 [NavigationBar].
+  /// Builds a destination (icon + label) to use in a Material 3 [ExpressiveNavigationBar].
   const _NavigationDestinationBuilder({
     required this.buildIcon,
     required this.buildLabel,
@@ -639,7 +640,7 @@ class _NavigationDestinationBuilder extends StatefulWidget {
     required this.test,
   });
 
-  /// Builds the icon for a destination in a [NavigationBar].
+  /// Builds the icon for a destination in a [ExpressiveNavigationBar].
   ///
   /// To animate between unselected and selected, build the icon based on
   /// [_NavigationDestinationInfo.selectedAnimation]. When the animation is 0,
@@ -651,7 +652,7 @@ class _NavigationDestinationBuilder extends StatefulWidget {
   /// animation is decreasing or dismissed.
   final WidgetBuilder buildIcon;
 
-  /// Builds the label for a destination in a [NavigationBar].
+  /// Builds the label for a destination in a [ExpressiveNavigationBar].
   ///
   /// To animate between unselected and selected, build the icon based on
   /// [_NavigationDestinationInfo.selectedAnimation]. When the animation is
@@ -667,7 +668,7 @@ class _NavigationDestinationBuilder extends StatefulWidget {
   /// semantics so that screen readers and tooltips can read the proper label.
   final String label;
 
-  /// The text to display in the tooltip for this [NavigationDestination], when
+  /// The text to display in the tooltip for this [ExpressiveNavigationDestination], when
   /// the user long presses the destination.
   ///
   /// If [tooltip] is an empty string, no tooltip will be used.
@@ -741,7 +742,7 @@ class _IndicatorInkWell extends InkResponse {
 
   final GlobalKey iconKey;
   final GlobalKey labelKey;
-  final NavigationDestinationLabelBehavior labelBehavior;
+  final ExpressiveNavigationDestinationLabelBehavior labelBehavior;
 
   final bool test;
 
@@ -761,8 +762,8 @@ class _IndicatorInkWell extends InkResponse {
   }
 }
 
-/// Inherited widget for passing data from the [NavigationBar] to the
-/// [NavigationBar.destinations] children widgets.
+/// Inherited widget for passing data from the [ExpressiveNavigationBar] to the
+/// [ExpressiveNavigationBar.destinations] children widgets.
 ///
 /// Useful for building navigation destinations using:
 /// `_NavigationDestinationInfo.of(context)`.
@@ -817,7 +818,7 @@ class _NavigationDestinationInfo extends InheritedWidget {
   /// This is the index of the currently selected destination.
   ///
   /// This is required for `_IndicatorInkWell` to apply label padding to ripple animations
-  /// when label behavior is [NavigationDestinationLabelBehavior.onlyShowSelected].
+  /// when label behavior is [ExpressiveNavigationDestinationLabelBehavior.onlyShowSelected].
   final int selectedIndex;
 
   /// How many total destinations are in this navigation bar.
@@ -834,7 +835,7 @@ class _NavigationDestinationInfo extends InheritedWidget {
   ///
   /// Can be used to show all labels (the default), show only the selected
   /// label, or hide all labels.
-  final NavigationDestinationLabelBehavior labelBehavior;
+  final ExpressiveNavigationDestinationLabelBehavior labelBehavior;
 
   /// The color of the selection indicator.
   ///
@@ -847,14 +848,14 @@ class _NavigationDestinationInfo extends InheritedWidget {
   final ShapeBorder? indicatorShape;
 
   /// The highlight color that's typically used to indicate that
-  /// the [NavigationDestination] is focused, hovered, or pressed.
+  /// the [ExpressiveNavigationDestination] is focused, hovered, or pressed.
   ///
   /// This is used by destinations to override the overlay color.
   final WidgetStateProperty<Color?>? overlayColor;
 
   /// The callback that should be called when this destination is tapped.
   ///
-  /// This is computed by calling [NavigationBar.onDestinationSelected]
+  /// This is computed by calling [ExpressiveNavigationBar.onDestinationSelected]
   /// with [index] passed in.
   final VoidCallback onTap;
 
@@ -893,7 +894,7 @@ class _NavigationDestinationInfo extends InheritedWidget {
   }
 }
 
-/// Selection Indicator for the Material 3 [NavigationBar] and [NavigationRail]
+/// Selection Indicator for the Material 3 [ExpressiveNavigationBar] and [NavigationRail]
 /// components.
 ///
 /// When [animation] is 0, the indicator is not present. As [animation] grows
@@ -1009,7 +1010,7 @@ class NavigationIndicator extends StatelessWidget {
 /// will shift and fade accordingly.
 class _NavigationBarDestinationLayout extends StatelessWidget {
   /// Builds a widget to layout an icon + label for a destination in a Material
-  /// 3 [NavigationBar].
+  /// 3 [ExpressiveNavigationBar].
   const _NavigationBarDestinationLayout({
     required this.icon,
     required this.iconKey,
@@ -1020,7 +1021,7 @@ class _NavigationBarDestinationLayout extends StatelessWidget {
 
   /// The icon widget that sits on top of the label.
   ///
-  /// See [NavigationDestination.icon].
+  /// See [ExpressiveNavigationDestination.icon].
   final Widget icon;
 
   /// The global key for the icon of this destination.
@@ -1038,7 +1039,7 @@ class _NavigationBarDestinationLayout extends StatelessWidget {
   /// This widget will sometimes be faded out, depending on
   /// [_NavigationDestinationInfo.selectedAnimation].
   ///
-  /// See [NavigationDestination.label].
+  /// See [ExpressiveNavigationDestination.label].
   final Widget label;
 
   final bool test;
@@ -1072,12 +1073,12 @@ class _NavigationBarDestinationLayout extends StatelessWidget {
 }
 
 /// Determines the appropriate [Curve] and [Animation] to use for laying out the
-/// [NavigationDestination], based on
+/// [ExpressiveNavigationDestination], based on
 /// [_NavigationDestinationInfo.labelBehavior].
 ///
 /// The animation controlling the position and fade of the labels differs
 /// from the selection animation, depending on the
-/// [NavigationDestinationLabelBehavior]. This widget determines what
+/// [ExpressiveNavigationDestinationLabelBehavior]. This widget determines what
 /// animation should be used for the position and fade of the labels.
 class _DestinationLayoutAnimationBuilder extends StatelessWidget {
   /// Builds a child with the appropriate animation [Curve] based on the
@@ -1087,7 +1088,7 @@ class _DestinationLayoutAnimationBuilder extends StatelessWidget {
   /// Builds the child of this widget.
   ///
   /// The [Animation] will be the appropriate [Animation] to use for the layout
-  /// and fade of the [NavigationDestination], either a curve, always
+  /// and fade of the [ExpressiveNavigationDestination], either a curve, always
   /// showing (1), or always hiding (0).
   final Widget Function(BuildContext, Animation<double>) builder;
 
@@ -1095,11 +1096,11 @@ class _DestinationLayoutAnimationBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     final _NavigationDestinationInfo info = _NavigationDestinationInfo.of(context);
     switch (info.labelBehavior) {
-      case NavigationDestinationLabelBehavior.alwaysShow:
+      case ExpressiveNavigationDestinationLabelBehavior.alwaysShow:
         return builder(context, kAlwaysCompleteAnimation);
-      case NavigationDestinationLabelBehavior.alwaysHide:
+      case ExpressiveNavigationDestinationLabelBehavior.alwaysHide:
         return builder(context, kAlwaysDismissedAnimation);
-      case NavigationDestinationLabelBehavior.onlyShowSelected:
+      case ExpressiveNavigationDestinationLabelBehavior.onlyShowSelected:
         return _CurvedAnimationBuilder(
           animation: info.selectedAnimation,
           curve: Curves.easeInOutCubicEmphasized,
@@ -1113,7 +1114,7 @@ class _DestinationLayoutAnimationBuilder extends StatelessWidget {
 /// Semantics widget for a navigation bar destination.
 ///
 /// Requires a [_NavigationDestinationInfo] parent (normally provided by the
-/// [NavigationBar] by default).
+/// [ExpressiveNavigationBar] by default).
 ///
 /// Provides localized semantic labels to the destination, for example, it will
 /// read "Home, Tab 1 of 3".
@@ -1159,7 +1160,7 @@ class _NavigationBarDestinationSemantics extends StatelessWidget {
   }
 }
 
-/// Tooltip widget for use in a [NavigationBar].
+/// Tooltip widget for use in a [ExpressiveNavigationBar].
 ///
 /// It appears just above the navigation bar when one of the destinations is
 /// long pressed.
@@ -1532,7 +1533,7 @@ class _NavigationBarDefaultsM2 extends NavigationBarThemeData {
         height: 80.0,
         elevation: 0.0,
         indicatorShape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        labelBehavior: ExpressiveNavigationDestinationLabelBehavior.alwaysShow,
       );
 
   final ThemeData _theme;
@@ -1572,7 +1573,7 @@ class _NavigationBarDefaultsM3 extends NavigationBarThemeData {
     : super(
         height: 80.0,
         elevation: 3.0,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        labelBehavior: ExpressiveNavigationDestinationLabelBehavior.alwaysShow,
       );
 
   final BuildContext context;

@@ -14,7 +14,7 @@ import 'navigation_bar.dart';
 // Examples can assume:
 // late BuildContext context;
 
-/// Defines default property values for descendant [NavigationBar]
+/// Defines default property values for descendant [ExpressiveNavigationBar]
 /// widgets.
 ///
 /// Descendant widgets obtain the current [NavigationBarThemeData] object
@@ -23,13 +23,13 @@ import 'navigation_bar.dart';
 ///
 /// Typically a [NavigationBarThemeData] is specified as part of the
 /// overall [Theme] with [ThemeData.navigationBarTheme]. Alternatively, a
-/// [NavigationBarTheme] inherited widget can be used to theme [NavigationBar]s
+/// [NavigationBarTheme] inherited widget can be used to theme [ExpressiveNavigationBar]s
 /// in a subtree of widgets.
 ///
 /// All [NavigationBarThemeData] properties are `null` by default.
-/// When null, the [NavigationBar] will provide its own defaults based on the
+/// When null, the [ExpressiveNavigationBar] will provide its own defaults based on the
 /// overall [Theme]'s textTheme and colorScheme. See the individual
-/// [NavigationBar] properties for details.
+/// [ExpressiveNavigationBar] properties for details.
 ///
 /// See also:
 ///
@@ -54,47 +54,47 @@ class NavigationBarThemeData with Diagnosticable {
     this.labelPadding,
   });
 
-  /// Overrides the default value of [NavigationBar.height].
+  /// Overrides the default value of [ExpressiveNavigationBar.height].
   final double? height;
 
-  /// Overrides the default value of [NavigationBar.backgroundColor].
+  /// Overrides the default value of [ExpressiveNavigationBar.backgroundColor].
   final Color? backgroundColor;
 
-  /// Overrides the default value of [NavigationBar.elevation].
+  /// Overrides the default value of [ExpressiveNavigationBar.elevation].
   final double? elevation;
 
-  /// Overrides the default value of [NavigationBar.shadowColor].
+  /// Overrides the default value of [ExpressiveNavigationBar.shadowColor].
   final Color? shadowColor;
 
-  /// Overrides the default value of [NavigationBar.surfaceTintColor].
+  /// Overrides the default value of [ExpressiveNavigationBar.surfaceTintColor].
   final Color? surfaceTintColor;
 
-  /// Overrides the default value of [NavigationBar]'s selection indicator.
+  /// Overrides the default value of [ExpressiveNavigationBar]'s selection indicator.
   final Color? indicatorColor;
 
-  /// Overrides the default shape of the [NavigationBar]'s selection indicator.
+  /// Overrides the default shape of the [ExpressiveNavigationBar]'s selection indicator.
   final ShapeBorder? indicatorShape;
 
   /// The style to merge with the default text style for
-  /// [NavigationDestination] labels.
+  /// [ExpressiveNavigationDestination] labels.
   ///
   /// You can use this to specify a different style when the label is selected.
   final WidgetStateProperty<TextStyle?>? labelTextStyle;
 
   /// The theme to merge with the default icon theme for
-  /// [NavigationDestination] icons.
+  /// [ExpressiveNavigationDestination] icons.
   ///
   /// You can use this to specify a different icon theme when the icon is
   /// selected.
   final WidgetStateProperty<IconThemeData?>? iconTheme;
 
-  /// Overrides the default value of [NavigationBar.labelBehavior].
-  final NavigationDestinationLabelBehavior? labelBehavior;
+  /// Overrides the default value of [ExpressiveNavigationBar.labelBehavior].
+  final ExpressiveNavigationDestinationLabelBehavior? labelBehavior;
 
-  /// Overrides the default value of [NavigationBar.overlayColor].
+  /// Overrides the default value of [ExpressiveNavigationBar.overlayColor].
   final WidgetStateProperty<Color?>? overlayColor;
 
-  /// Overrides the default value of [NavigationBar.labelPadding].
+  /// Overrides the default value of [ExpressiveNavigationBar.labelPadding].
   final EdgeInsetsGeometry? labelPadding;
 
   /// Creates a copy of this object with the given fields replaced with the
@@ -109,7 +109,7 @@ class NavigationBarThemeData with Diagnosticable {
     ShapeBorder? indicatorShape,
     WidgetStateProperty<TextStyle?>? labelTextStyle,
     WidgetStateProperty<IconThemeData?>? iconTheme,
-    NavigationDestinationLabelBehavior? labelBehavior,
+    ExpressiveNavigationDestinationLabelBehavior? labelBehavior,
     WidgetStateProperty<Color?>? overlayColor,
     EdgeInsetsGeometry? labelPadding,
   }) {
@@ -210,17 +210,21 @@ class NavigationBarThemeData with Diagnosticable {
       DiagnosticsProperty<WidgetStateProperty<IconThemeData?>>('iconTheme', iconTheme, defaultValue: null),
     );
     properties.add(
-      DiagnosticsProperty<NavigationDestinationLabelBehavior>('labelBehavior', labelBehavior, defaultValue: null),
+      DiagnosticsProperty<ExpressiveNavigationDestinationLabelBehavior>(
+        'labelBehavior',
+        labelBehavior,
+        defaultValue: null,
+      ),
     );
     properties.add(DiagnosticsProperty<WidgetStateProperty<Color?>>('overlayColor', overlayColor, defaultValue: null));
     properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('labelPadding', labelPadding, defaultValue: null));
   }
 }
 
-/// An inherited widget that defines visual properties for [NavigationBar]s and
-/// [NavigationDestination]s in this widget's subtree.
+/// An inherited widget that defines visual properties for [ExpressiveNavigationBar]s and
+/// [ExpressiveNavigationDestination]s in this widget's subtree.
 ///
-/// Values specified here are used for [NavigationBar] properties that are not
+/// Values specified here are used for [ExpressiveNavigationBar] properties that are not
 /// given an explicit non-null value.
 ///
 /// See also:
@@ -229,11 +233,11 @@ class NavigationBarThemeData with Diagnosticable {
 ///    [NavigationBarThemeData] in the overall theme for the application.
 class NavigationBarTheme extends InheritedTheme {
   /// Creates a navigation rail theme that controls the
-  /// [NavigationBarThemeData] properties for a [NavigationBar].
+  /// [NavigationBarThemeData] properties for a [ExpressiveNavigationBar].
   const NavigationBarTheme({super.key, required this.data, required super.child});
 
   /// Specifies the background color, label text style, icon theme, and label
-  /// type values for descendant [NavigationBar] widgets.
+  /// type values for descendant [ExpressiveNavigationBar] widgets.
   final NavigationBarThemeData data;
 
   /// Retrieves the [NavigationBarThemeData] from the closest ancestor [NavigationBarTheme].
