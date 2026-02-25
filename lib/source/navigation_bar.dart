@@ -7,21 +7,22 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart'
     show
-        InkResponse,
-        Colors,
-        RectCallback,
-        MaterialLocalizations,
-        ThemeData,
         ColorScheme,
-        TextTheme,
-        Material,
-        Theme,
+        Colors,
+        ElevationOverlay,
         Ink,
-        Tooltip,
-        ElevationOverlay;
+        InkResponse,
+        Material,
+        MaterialLocalizations,
+        NavigationBarTheme,
+        NavigationBarThemeData,
+        NavigationDestinationLabelBehavior,
+        RectCallback,
+        TextTheme,
+        Theme,
+        ThemeData,
+        Tooltip;
 import 'package:flutter/widgets.dart';
-
-import 'navigation_bar_theme.dart';
 
 const double _kIndicatorHeight = 32;
 const double _kIndicatorWidth = 64;
@@ -223,7 +224,7 @@ class ExpressiveNavigationBar extends StatelessWidget {
   /// If null, [NavigationBarThemeData.labelBehavior] is used. If that
   /// is also null, the default is
   /// [ExpressiveNavigationDestinationLabelBehavior.alwaysShow].
-  final ExpressiveNavigationDestinationLabelBehavior? labelBehavior;
+  final NavigationDestinationLabelBehavior? labelBehavior;
 
   /// The highlight color that's typically used to indicate that
   /// the [ExpressiveNavigationDestination] is focused, hovered, or pressed.
@@ -289,7 +290,7 @@ class ExpressiveNavigationBar extends StatelessWidget {
 
     final NavigationBarThemeData navigationBarTheme = NavigationBarTheme.of(context);
     final double effectiveHeight = height ?? navigationBarTheme.height ?? defaults.height!;
-    final ExpressiveNavigationDestinationLabelBehavior effectiveLabelBehavior =
+    final NavigationDestinationLabelBehavior effectiveLabelBehavior =
         labelBehavior ?? navigationBarTheme.labelBehavior ?? defaults.labelBehavior!;
 
     return Material(
@@ -347,28 +348,6 @@ class ExpressiveNavigationBar extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Specifies when each [ExpressiveNavigationDestination]'s label should appear.
-///
-/// This is used to determine the behavior of [ExpressiveNavigationBar]'s destinations.
-enum ExpressiveNavigationDestinationLabelBehavior {
-  /// Always shows all of the labels under each navigation bar destination,
-  /// selected and unselected.
-  alwaysShow,
-
-  /// Never shows any of the labels under the navigation bar destinations,
-  /// regardless of selected vs unselected.
-  alwaysHide,
-
-  /// Only shows the labels of the selected navigation bar destination.
-  ///
-  /// When a destination is unselected, the label will be faded out, and the
-  /// icon will be centered.
-  ///
-  /// When a destination is selected, the label will fade in and the label and
-  /// icon will slide up so that they are both centered.
-  onlyShowSelected,
 }
 
 /// A Material 3 [ExpressiveNavigationBar] destination.
@@ -742,7 +721,7 @@ class _IndicatorInkWell extends InkResponse {
 
   final GlobalKey iconKey;
   final GlobalKey labelKey;
-  final ExpressiveNavigationDestinationLabelBehavior labelBehavior;
+  final NavigationDestinationLabelBehavior labelBehavior;
 
   final bool test;
 
@@ -835,7 +814,7 @@ class _NavigationDestinationInfo extends InheritedWidget {
   ///
   /// Can be used to show all labels (the default), show only the selected
   /// label, or hide all labels.
-  final ExpressiveNavigationDestinationLabelBehavior labelBehavior;
+  final NavigationDestinationLabelBehavior labelBehavior;
 
   /// The color of the selection indicator.
   ///
@@ -1096,11 +1075,11 @@ class _DestinationLayoutAnimationBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     final _NavigationDestinationInfo info = _NavigationDestinationInfo.of(context);
     switch (info.labelBehavior) {
-      case ExpressiveNavigationDestinationLabelBehavior.alwaysShow:
+      case NavigationDestinationLabelBehavior.alwaysShow:
         return builder(context, kAlwaysCompleteAnimation);
-      case ExpressiveNavigationDestinationLabelBehavior.alwaysHide:
+      case NavigationDestinationLabelBehavior.alwaysHide:
         return builder(context, kAlwaysDismissedAnimation);
-      case ExpressiveNavigationDestinationLabelBehavior.onlyShowSelected:
+      case NavigationDestinationLabelBehavior.onlyShowSelected:
         return _CurvedAnimationBuilder(
           animation: info.selectedAnimation,
           curve: Curves.easeInOutCubicEmphasized,
@@ -1533,7 +1512,7 @@ class _NavigationBarDefaultsM2 extends NavigationBarThemeData {
         height: 80.0,
         elevation: 0.0,
         indicatorShape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
-        labelBehavior: ExpressiveNavigationDestinationLabelBehavior.alwaysShow,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       );
 
   final ThemeData _theme;
@@ -1573,7 +1552,7 @@ class _NavigationBarDefaultsM3 extends NavigationBarThemeData {
     : super(
         height: 80.0,
         elevation: 3.0,
-        labelBehavior: ExpressiveNavigationDestinationLabelBehavior.alwaysShow,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       );
 
   final BuildContext context;
