@@ -307,40 +307,41 @@ class ExpressiveNavigationBar extends StatelessWidget {
           child: SizedBox(
             height: effectiveHeight,
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: fixedDestinationWidth ? 24.0 : 0.0,
               children: <Widget>[
-                if (fixedDestinationWidth) const Spacer(flex: 3),
                 for (int i = 0; i < destinations.length; i++)
                   Flexible(
-                    flex: fixedDestinationWidth ? 4 : 1,
-                    fit: fixedDestinationWidth ? FlexFit.loose : FlexFit.tight,
-                    child: MergeSemantics(
-                      child: Semantics(
-                        role: SemanticsRole.tab,
-                        selected: i == selectedIndex,
-                        child: _SelectableAnimatedBuilder(
-                          duration: animationDuration ?? const Duration(milliseconds: 500),
-                          isSelected: i == selectedIndex,
-                          builder: (BuildContext context, Animation<double> animation) {
-                            return _NavigationDestinationInfo(
-                              index: i,
-                              selectedIndex: selectedIndex,
-                              totalNumberOfDestinations: destinations.length,
-                              selectedAnimation: animation,
-                              labelBehavior: effectiveLabelBehavior,
-                              indicatorColor: indicatorColor,
-                              indicatorShape: indicatorShape,
-                              overlayColor: overlayColor,
-                              onTap: _handleTap(i),
-                              labelTextStyle: labelTextStyle,
-                              labelPadding: labelPadding,
-                              child: destinations[i],
-                            );
-                          },
+                    child: SizedBox(
+                      width: fixedDestinationWidth ? 104.0 : null,
+                      child: MergeSemantics(
+                        child: Semantics(
+                          role: SemanticsRole.tab,
+                          selected: i == selectedIndex,
+                          child: _SelectableAnimatedBuilder(
+                            duration: animationDuration ?? const Duration(milliseconds: 500),
+                            isSelected: i == selectedIndex,
+                            builder: (BuildContext context, Animation<double> animation) {
+                              return _NavigationDestinationInfo(
+                                index: i,
+                                selectedIndex: selectedIndex,
+                                totalNumberOfDestinations: destinations.length,
+                                selectedAnimation: animation,
+                                labelBehavior: effectiveLabelBehavior,
+                                indicatorColor: indicatorColor,
+                                indicatorShape: indicatorShape,
+                                overlayColor: overlayColor,
+                                onTap: _handleTap(i),
+                                labelTextStyle: labelTextStyle,
+                                labelPadding: labelPadding,
+                                child: destinations[i],
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ),
                   ),
-                if (fixedDestinationWidth) const Spacer(flex: 3),
               ],
             ),
           ),
@@ -369,7 +370,7 @@ class ExpressiveNavigationDestination extends StatelessWidget {
     this.enabled = true,
     this.indicatorHeight = _kIndicatorHeight,
     this.indicatorWidth = _kIndicatorWidth,
-    required this.test,
+    required this.horizontalLabel,
   });
 
   /// The [Widget] (usually an [Icon]) that's displayed for this
@@ -420,7 +421,13 @@ class ExpressiveNavigationDestination extends StatelessWidget {
 
   final double indicatorWidth;
 
-  final bool test;
+  /// Whether the label should be laid out horizontally next to the icon or not.
+  ///
+  /// Usually set to true on screen widths from 600dp to 839dp as defined by the
+  /// Material 3 Expressive guidelines.
+  ///
+  /// https://m3.material.io/components/navigation-bar/guidelines#8d570c9d-3822-4011-b974-1c7f00e02a5a
+  final bool horizontalLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -433,74 +440,71 @@ class ExpressiveNavigationDestination extends StatelessWidget {
     final NavigationBarThemeData defaults = _defaultsFor(context);
     final Animation<double> animation = info.selectedAnimation;
 
-    if (test) {
+    final IconThemeData selectedIconTheme =
+        navigationBarTheme.iconTheme?.resolve(selectedState) ?? defaults.iconTheme!.resolve(selectedState)!;
+    final IconThemeData unselectedIconTheme =
+        navigationBarTheme.iconTheme?.resolve(unselectedState) ?? defaults.iconTheme!.resolve(unselectedState)!;
+    final IconThemeData disabledIconTheme =
+        navigationBarTheme.iconTheme?.resolve(disabledState) ?? defaults.iconTheme!.resolve(disabledState)!;
+
+    final Widget selectedIconWidget = IconTheme.merge(
+      data: enabled ? selectedIconTheme : disabledIconTheme,
+      child: selectedIcon ?? icon,
+    );
+    final Widget unselectedIconWidget = IconTheme.merge(
+      data: enabled ? unselectedIconTheme : disabledIconTheme,
+      child: icon,
+    );
+
+    final TextStyle? effectiveSelectedLabelTextStyle =
+        info.labelTextStyle?.resolve(selectedState) ??
+        navigationBarTheme.labelTextStyle?.resolve(selectedState) ??
+        defaults.labelTextStyle!.resolve(selectedState);
+    final TextStyle? effectiveUnselectedLabelTextStyle =
+        info.labelTextStyle?.resolve(unselectedState) ??
+        navigationBarTheme.labelTextStyle?.resolve(unselectedState) ??
+        defaults.labelTextStyle!.resolve(unselectedState);
+    final TextStyle? effectiveDisabledLabelTextStyle =
+        info.labelTextStyle?.resolve(disabledState) ??
+        navigationBarTheme.labelTextStyle?.resolve(disabledState) ??
+        defaults.labelTextStyle!.resolve(disabledState);
+    final EdgeInsetsGeometry labelPadding =
+        info.labelPadding ?? navigationBarTheme.labelPadding ?? defaults.labelPadding!;
+
+    final textStyle = enabled
+        ? animation.isForwardOrCompleted
+              ? effectiveSelectedLabelTextStyle
+              : effectiveUnselectedLabelTextStyle
+        : effectiveDisabledLabelTextStyle;
+
+    final scaledLabel = Padding(
+      padding: labelPadding,
+      child: MediaQuery.withClampedTextScaling(
+        // Set maximum text scale factor to _kMaxLabelTextScaleFactor for the
+        // label to keep the visual hierarchy the same even with larger font
+        // sizes. To opt out, wrap the [label] widget in a [MediaQuery] widget
+        // with a different `TextScaler`.
+        maxScaleFactor: _kMaxLabelTextScaleFactor,
+        child: Text(label, style: textStyle),
+      ),
+    );
+
+    if (horizontalLabel) {
       return Stack(
         alignment: Alignment.center,
-        children: [
+        children: <Widget>[
           _NavigationDestinationBuilder(
             label: label,
             tooltip: tooltip,
             enabled: enabled,
-            buildIcon: (BuildContext context) {
-              final IconThemeData selectedIconTheme =
-                  navigationBarTheme.iconTheme?.resolve(selectedState) ?? defaults.iconTheme!.resolve(selectedState)!;
-              final IconThemeData unselectedIconTheme =
-                  navigationBarTheme.iconTheme?.resolve(unselectedState) ??
-                  defaults.iconTheme!.resolve(unselectedState)!;
-              final IconThemeData disabledIconTheme =
-                  navigationBarTheme.iconTheme?.resolve(disabledState) ?? defaults.iconTheme!.resolve(disabledState)!;
-
-              final Widget selectedIconWidget = IconTheme.merge(
-                data: enabled ? selectedIconTheme : disabledIconTheme,
-                child: selectedIcon ?? icon,
-              );
-              final Widget unselectedIconWidget = IconTheme.merge(
-                data: enabled ? unselectedIconTheme : disabledIconTheme,
-                child: icon,
-              );
-
-              return _StatusTransitionWidgetBuilder(
-                animation: animation,
-                builder: (BuildContext context, Widget? child) {
-                  return animation.isForwardOrCompleted ? selectedIconWidget : unselectedIconWidget;
-                },
-              );
-            },
-            buildLabel: (BuildContext context) {
-              final TextStyle? effectiveSelectedLabelTextStyle =
-                  info.labelTextStyle?.resolve(selectedState) ??
-                  navigationBarTheme.labelTextStyle?.resolve(selectedState) ??
-                  defaults.labelTextStyle!.resolve(selectedState);
-              final TextStyle? effectiveUnselectedLabelTextStyle =
-                  info.labelTextStyle?.resolve(unselectedState) ??
-                  navigationBarTheme.labelTextStyle?.resolve(unselectedState) ??
-                  defaults.labelTextStyle!.resolve(unselectedState);
-              final TextStyle? effectiveDisabledLabelTextStyle =
-                  info.labelTextStyle?.resolve(disabledState) ??
-                  navigationBarTheme.labelTextStyle?.resolve(disabledState) ??
-                  defaults.labelTextStyle!.resolve(disabledState);
-              final EdgeInsetsGeometry labelPadding =
-                  info.labelPadding ?? navigationBarTheme.labelPadding ?? defaults.labelPadding!;
-
-              final textStyle = enabled
-                  ? animation.isForwardOrCompleted
-                        ? effectiveSelectedLabelTextStyle
-                        : effectiveUnselectedLabelTextStyle
-                  : effectiveDisabledLabelTextStyle;
-
-              return Padding(
-                padding: labelPadding,
-                child: MediaQuery.withClampedTextScaling(
-                  // Set maximum text scale factor to _kMaxLabelTextScaleFactor for the
-                  // label to keep the visual hierarchy the same even with larger font
-                  // sizes. To opt out, wrap the [label] widget in a [MediaQuery] widget
-                  // with a different `TextScaler`.
-                  maxScaleFactor: _kMaxLabelTextScaleFactor,
-                  child: Text(label, style: textStyle),
-                ),
-              );
-            },
-            test: test,
+            buildIcon: (BuildContext context) => _StatusTransitionWidgetBuilder(
+              animation: animation,
+              builder: (BuildContext context, Widget? child) {
+                return animation.isForwardOrCompleted ? selectedIconWidget : unselectedIconWidget;
+              },
+            ),
+            buildLabel: (BuildContext context) => scaledLabel,
+            horizontalLabel: horizontalLabel,
           ),
           Positioned(
             left: 0,
@@ -521,77 +525,26 @@ class ExpressiveNavigationDestination extends StatelessWidget {
       label: label,
       tooltip: tooltip,
       enabled: enabled,
-      buildIcon: (BuildContext context) {
-        final IconThemeData selectedIconTheme =
-            navigationBarTheme.iconTheme?.resolve(selectedState) ?? defaults.iconTheme!.resolve(selectedState)!;
-        final IconThemeData unselectedIconTheme =
-            navigationBarTheme.iconTheme?.resolve(unselectedState) ?? defaults.iconTheme!.resolve(unselectedState)!;
-        final IconThemeData disabledIconTheme =
-            navigationBarTheme.iconTheme?.resolve(disabledState) ?? defaults.iconTheme!.resolve(disabledState)!;
-
-        final Widget selectedIconWidget = IconTheme.merge(
-          data: enabled ? selectedIconTheme : disabledIconTheme,
-          child: selectedIcon ?? icon,
-        );
-        final Widget unselectedIconWidget = IconTheme.merge(
-          data: enabled ? unselectedIconTheme : disabledIconTheme,
-          child: icon,
-        );
-
-        return Stack(
-          alignment: Alignment.center,
-          children: <Widget>[
-            NavigationIndicator(
-              animation: animation,
-              color: info.indicatorColor ?? navigationBarTheme.indicatorColor ?? defaults.indicatorColor!,
-              shape: info.indicatorShape ?? navigationBarTheme.indicatorShape ?? defaults.indicatorShape!,
-              width: _kIndicatorWidth,
-              height: _kIndicatorHeight,
-            ),
-            _StatusTransitionWidgetBuilder(
-              animation: animation,
-              builder: (BuildContext context, Widget? child) {
-                return animation.isForwardOrCompleted ? selectedIconWidget : unselectedIconWidget;
-              },
-            ),
-          ],
-        );
-      },
-      buildLabel: (BuildContext context) {
-        final TextStyle? effectiveSelectedLabelTextStyle =
-            info.labelTextStyle?.resolve(selectedState) ??
-            navigationBarTheme.labelTextStyle?.resolve(selectedState) ??
-            defaults.labelTextStyle!.resolve(selectedState);
-        final TextStyle? effectiveUnselectedLabelTextStyle =
-            info.labelTextStyle?.resolve(unselectedState) ??
-            navigationBarTheme.labelTextStyle?.resolve(unselectedState) ??
-            defaults.labelTextStyle!.resolve(unselectedState);
-        final TextStyle? effectiveDisabledLabelTextStyle =
-            info.labelTextStyle?.resolve(disabledState) ??
-            navigationBarTheme.labelTextStyle?.resolve(disabledState) ??
-            defaults.labelTextStyle!.resolve(disabledState);
-        final EdgeInsetsGeometry labelPadding =
-            info.labelPadding ?? navigationBarTheme.labelPadding ?? defaults.labelPadding!;
-
-        final textStyle = enabled
-            ? animation.isForwardOrCompleted
-                  ? effectiveSelectedLabelTextStyle
-                  : effectiveUnselectedLabelTextStyle
-            : effectiveDisabledLabelTextStyle;
-
-        return Padding(
-          padding: labelPadding,
-          child: MediaQuery.withClampedTextScaling(
-            // Set maximum text scale factor to _kMaxLabelTextScaleFactor for the
-            // label to keep the visual hierarchy the same even with larger font
-            // sizes. To opt out, wrap the [label] widget in a [MediaQuery] widget
-            // with a different `TextScaler`.
-            maxScaleFactor: _kMaxLabelTextScaleFactor,
-            child: Text(label, style: textStyle),
+      buildIcon: (BuildContext context) => Stack(
+        alignment: Alignment.center,
+        children: <Widget>[
+          NavigationIndicator(
+            animation: animation,
+            color: info.indicatorColor ?? navigationBarTheme.indicatorColor ?? defaults.indicatorColor!,
+            shape: info.indicatorShape ?? navigationBarTheme.indicatorShape ?? defaults.indicatorShape!,
+            width: _kIndicatorWidth,
+            height: _kIndicatorHeight,
           ),
-        );
-      },
-      test: test,
+          _StatusTransitionWidgetBuilder(
+            animation: animation,
+            builder: (BuildContext context, Widget? child) {
+              return animation.isForwardOrCompleted ? selectedIconWidget : unselectedIconWidget;
+            },
+          ),
+        ],
+      ),
+      buildLabel: (BuildContext context) => scaledLabel,
+      horizontalLabel: horizontalLabel,
     );
   }
 }
@@ -616,7 +569,7 @@ class _NavigationDestinationBuilder extends StatefulWidget {
     required this.label,
     this.tooltip,
     this.enabled = true,
-    required this.test,
+    required this.horizontalLabel,
   });
 
   /// Builds the icon for a destination in a [ExpressiveNavigationBar].
@@ -660,7 +613,7 @@ class _NavigationDestinationBuilder extends StatefulWidget {
   /// Defaults to true.
   final bool enabled;
 
-  final bool test;
+  final bool horizontalLabel;
 
   @override
   State<_NavigationDestinationBuilder> createState() => _NavigationDestinationBuilderState();
@@ -684,7 +637,7 @@ class _NavigationDestinationBuilderState extends State<_NavigationDestinationBui
           iconKey: iconKey,
           labelKey: labelKey,
           labelBehavior: info.labelBehavior,
-          test: widget.test,
+          horizontalLabel: widget.horizontalLabel,
           customBorder: info.indicatorShape ?? navigationBarTheme.indicatorShape ?? defaults.indicatorShape,
           overlayColor: info.overlayColor ?? navigationBarTheme.overlayColor,
           onTap: widget.enabled ? info.onTap : null,
@@ -696,7 +649,7 @@ class _NavigationDestinationBuilderState extends State<_NavigationDestinationBui
                   iconKey: iconKey,
                   labelKey: labelKey,
                   label: widget.buildLabel(context),
-                  test: widget.test,
+                  horizontalLabel: widget.horizontalLabel,
                 ),
               ),
             ],
@@ -712,7 +665,7 @@ class _IndicatorInkWell extends InkResponse {
     required this.iconKey,
     required this.labelKey,
     required this.labelBehavior,
-    required this.test,
+    required this.horizontalLabel,
     super.overlayColor,
     super.customBorder,
     super.onTap,
@@ -723,7 +676,7 @@ class _IndicatorInkWell extends InkResponse {
   final GlobalKey labelKey;
   final NavigationDestinationLabelBehavior labelBehavior;
 
-  final bool test;
+  final bool horizontalLabel;
 
   @override
   RectCallback? getRectCallback(RenderBox referenceBox) {
@@ -731,7 +684,7 @@ class _IndicatorInkWell extends InkResponse {
       final iconBox = iconKey.currentContext!.findRenderObject()! as RenderBox;
       final labelBox = labelKey.currentContext!.findRenderObject()! as RenderBox;
       final Rect iconRect = iconBox.localToGlobal(Offset.zero) & iconBox.size;
-      if (test) {
+      if (horizontalLabel) {
         final Rect labelRect = labelBox.localToGlobal(Offset.zero) & labelBox.size;
         return referenceBox.globalToLocal(Offset(iconRect.topLeft.dx, iconRect.topLeft.dy)) &
             Size(iconRect.width + labelRect.width, 6 + (iconRect.height / 2) + (labelRect.height / 2));
@@ -995,7 +948,7 @@ class _NavigationBarDestinationLayout extends StatelessWidget {
     required this.iconKey,
     required this.labelKey,
     required this.label,
-    required this.test,
+    required this.horizontalLabel,
   });
 
   /// The icon widget that sits on top of the label.
@@ -1021,14 +974,14 @@ class _NavigationBarDestinationLayout extends StatelessWidget {
   /// See [ExpressiveNavigationDestination.label].
   final Widget label;
 
-  final bool test;
+  final bool horizontalLabel;
 
   @override
   Widget build(BuildContext context) {
     return _DestinationLayoutAnimationBuilder(
       builder: (BuildContext context, Animation<double> animation) {
         return CustomMultiChildLayout(
-          delegate: _NavigationDestinationLayoutDelegate(animation: animation, test: test),
+          delegate: _NavigationDestinationLayoutDelegate(animation: animation, horizontalLabel: horizontalLabel),
           children: <Widget>[
             LayoutId(
               id: _NavigationDestinationLayoutDelegate.iconId,
@@ -1179,7 +1132,8 @@ class _NavigationBarDestinationTooltip extends StatelessWidget {
 /// Used in a [CustomMultiChildLayout] widget in the
 /// [_NavigationDestinationBuilder].
 class _NavigationDestinationLayoutDelegate extends MultiChildLayoutDelegate {
-  _NavigationDestinationLayoutDelegate({required this.animation, required this.test}) : super(relayout: animation);
+  _NavigationDestinationLayoutDelegate({required this.animation, required this.horizontalLabel})
+    : super(relayout: animation);
 
   /// The selection animation that indicates whether or not this destination is
   /// selected.
@@ -1187,7 +1141,7 @@ class _NavigationDestinationLayoutDelegate extends MultiChildLayoutDelegate {
   /// See [_NavigationDestinationInfo.selectedAnimation].
   final Animation<double> animation;
 
-  final bool test;
+  final bool horizontalLabel;
 
   /// ID for the icon widget child.
   ///
@@ -1223,7 +1177,7 @@ class _NavigationDestinationLayoutDelegate extends MultiChildLayoutDelegate {
 
     // QUI!
 
-    if (test) {
+    if (horizontalLabel) {
       // Position the icon.
       positionChild(
         iconId,
